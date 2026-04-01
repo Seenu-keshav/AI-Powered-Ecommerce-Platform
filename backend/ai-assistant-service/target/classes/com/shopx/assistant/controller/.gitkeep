@@ -1,0 +1,102 @@
+package com.shopx.assistant.controller;
+
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/assistant")
+public class AssistantController {
+
+    // ------------------------------
+    // In-memory storage (for demo)
+    // ------------------------------
+    private final List<Map<String, Object>> recommendationLogs = new ArrayList<>();
+    private final List<Map<String, Object>> searchLogs = new ArrayList<>();
+    private final List<Map<String, Object>> imageTags = new ArrayList<>();
+    private final List<Map<String, Object>> embeddingVectors = new ArrayList<>();
+
+    // ------------------------------
+    // POST /recommendation
+    // Log user recommendations
+    // ------------------------------
+    @PostMapping("/recommendation")
+    public ResponseEntity<Map<String, String>> logRecommendation(@RequestBody Map<String, Object> payload) {
+        payload.put("id", UUID.randomUUID().toString());
+        payload.put("created_at", new Date());
+        recommendationLogs.add(payload);
+        return new ResponseEntity<>(Map.of("status", "ok", "id", (String) payload.get("id")), HttpStatus.CREATED);
+    }
+
+    // ------------------------------
+    // POST /search
+    // Log user search
+    // ------------------------------
+    @PostMapping("/search")
+    public ResponseEntity<Map<String, String>> logSearch(@RequestBody Map<String, Object> payload) {
+        payload.put("id", UUID.randomUUID().toString());
+        payload.put("created_at", new Date());
+        searchLogs.add(payload);
+        return new ResponseEntity<>(Map.of("status", "ok", "id", (String) payload.get("id")), HttpStatus.CREATED);
+    }
+
+    // ------------------------------
+    // POST /image-tag
+    // Add image tag for a product
+    // ------------------------------
+    @PostMapping("/image-tag")
+    public ResponseEntity<Map<String, String>> addImageTag(@RequestBody Map<String, Object> payload) {
+        payload.put("id", UUID.randomUUID().toString());
+        imageTags.add(payload);
+        return new ResponseEntity<>(Map.of("status", "ok", "id", (String) payload.get("id")), HttpStatus.CREATED);
+    }
+
+    // ------------------------------
+    // POST /embedding
+    // Save embedding vector
+    // ------------------------------
+    @PostMapping("/embedding")
+    public ResponseEntity<Map<String, String>> addEmbedding(@RequestBody Map<String, Object> payload) {
+        payload.put("id", UUID.randomUUID().toString());
+        embeddingVectors.add(payload);
+        return new ResponseEntity<>(Map.of("status", "ok", "id", (String) payload.get("id")), HttpStatus.CREATED);
+    }
+
+    // ------------------------------
+    // GET /recommendations
+    // Get all recommendations (demo)
+    // ------------------------------
+    @GetMapping("/recommendations")
+    public ResponseEntity<List<Map<String, Object>>> getRecommendations() {
+        return ResponseEntity.ok(recommendationLogs);
+    }
+
+    // ------------------------------
+    // GET /search-logs
+    // Get all search logs (demo)
+    // ------------------------------
+    @GetMapping("/search-logs")
+    public ResponseEntity<List<Map<String, Object>>> getSearchLogs() {
+        return ResponseEntity.ok(searchLogs);
+    }
+
+    // ------------------------------
+    // GET /image-tags
+    // Get all image tags (demo)
+    // ------------------------------
+    @GetMapping("/image-tags")
+    public ResponseEntity<List<Map<String, Object>>> getImageTags() {
+        return ResponseEntity.ok(imageTags);
+    }
+
+    // ------------------------------
+    // GET /embeddings
+    // Get all embeddings (demo)
+    // ------------------------------
+    @GetMapping("/embeddings")
+    public ResponseEntity<List<Map<String, Object>>> getEmbeddings() {
+        return ResponseEntity.ok(embeddingVectors);
+    }
+}

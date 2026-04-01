@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS products (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  description TEXT,
+  price DOUBLE PRECISION NOT NULL,
+  image_url VARCHAR(512),
+  tags VARCHAR(1024)
+);
